@@ -1,0 +1,2 @@
+Route::apiResource('[[ ruta ]]', App\Http\Controllers\Api\[[ clase ]]Controller::class)
+    ->names('api.[[ tabla ]]')->parameters(['[[ ruta ]]' => '[[ variable ]]']);

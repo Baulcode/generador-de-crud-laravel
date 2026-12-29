@@ -1,0 +1,19 @@
+<?php
+
+namespace Database\Factories;
+
+[[ usos_factory ]]
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/** @extends Factory<[[ clase ]]> */
+class [[ clase ]]Factory extends Factory
+{
+    protected $model = [[ clase ]]::class;
+
+    public function definition(): array
+    {
+        return [
+            [[ factory ]]
+        ];
+    }
+}

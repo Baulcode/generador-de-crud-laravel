@@ -1,0 +1,51 @@
+<?php
+
+namespace Tests\Feature\Api;
+
+use App\Models\[[ clase ]];
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
+use Tests\TestCase;
+
+class [[ clase ]]Test extends TestCase
+{
+    use RefreshDatabase;
+
+    private const COMPARABLES = [[[ comparables ]]];
+
+    public function test_lista_y_muestra_registros(): void
+    {
+        $registro = [[ clase ]]::factory()->create();
+
+        $this->getJson(route('api.[[ tabla ]].index'))->assertOk()->assertJsonPath('data.0.id', $registro->id);
+        $this->getJson(route('api.[[ tabla ]].show', $registro))->assertOk()->assertJsonPath('data.id', $registro->id);
+    }
+
+    public function test_crea_un_registro(): void
+    {
+        $datos = [[ clase ]]::factory()->raw();
+
+        $this->postJson(route('api.[[ tabla ]].store'), $datos)->assertCreated();
+
+        $this->assertDatabaseHas('[[ tabla ]]', Arr::only($datos, self::COMPARABLES));
+    }
+
+    public function test_valida_los_campos_obligatorios(): void
+    {
+        $this->postJson(route('api.[[ tabla ]].store'), [])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([[[ obligatorios ]]]);
+    }
+
+    public function test_actualiza_y_elimina_un_registro(): void
+    {
+        $registro = [[ clase ]]::factory()->create();
+        $datos = [[ clase ]]::factory()->raw();
+
+        $this->putJson(route('api.[[ tabla ]].update', $registro), $datos)->assertOk();
+        $this->assertDatabaseHas('[[ tabla ]]', ['id' => $registro->id, ...Arr::only($datos, self::COMPARABLES)]);
+
+        $this->deleteJson(route('api.[[ tabla ]].destroy', $registro))->assertNoContent();
+        $this->assertModelMissing($registro);
+    }
+}

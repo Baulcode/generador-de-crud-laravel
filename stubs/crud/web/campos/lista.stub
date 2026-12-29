@@ -1,0 +1,10 @@
+<div class="col-md-6">
+    <label for="[[ columna ]]" class="form-label">[[ etiqueta ]]</label>
+    <select id="[[ columna ]]" name="[[ columna ]]" class="form-select @error('[[ columna ]]') is-invalid @enderror"[[ requerido ]]>
+        <option value="">Selecciona…</option>
+        @foreach (App\Models\[[ clase ]]::[[ constante ]] as $opcion)
+            <option value="{{ $opcion }}" @selected(old('[[ columna ]]', [[ valor ]]) === $opcion)>{{ Str::headline($opcion) }}</option>
+        @endforeach
+    </select>
+    @error('[[ columna ]]') <div class="invalid-feedback">{{ $message }}</div> @enderror
+</div>

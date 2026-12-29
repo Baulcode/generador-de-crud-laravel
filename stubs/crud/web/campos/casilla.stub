@@ -1,0 +1,7 @@
+<div class="col-12">
+    <input type="hidden" name="[[ columna ]]" value="0">
+    <div class="form-check form-switch">
+        <input type="checkbox" id="[[ columna ]]" name="[[ columna ]]" value="1" class="form-check-input" @checked(old('[[ columna ]]', [[ valor ]]))>
+        <label for="[[ columna ]]" class="form-check-label">[[ etiqueta ]]</label>
+    </div>
+</div>

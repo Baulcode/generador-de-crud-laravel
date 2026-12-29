@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\[[ clase ]]Request;
+[[ usos_controlador ]]
+use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class [[ clase ]]Controller extends Controller
+{
+    public function index(Request $request): View
+    {
+        $registros = [[ clase ]]::[[ con ]]buscar($request->string('buscar')->trim()->value())
+            ->latest('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('[[ tabla ]].index', compact('registros'));
+    }
+
+    public function create(): View
+    {
+        return view('[[ tabla ]].create', ['[[ variable ]]' => new [[ clase ]], ...$this->opciones()]);
+    }
+
+    public function store([[ clase ]]Request $request): RedirectResponse
+    {
+        [[ clase ]]::create($request->validated());
+
+        return to_route('[[ tabla ]].index')->with('ok', 'Registro creado correctamente.');
+    }
+
+    public function edit([[ clase ]] $[[ variable ]]): View
+    {
+        return view('[[ tabla ]].edit', ['[[ variable ]]' => $[[ variable ]], ...$this->opciones()]);
+    }
+
+    public function update([[ clase ]]Request $request, [[ clase ]] $[[ variable ]]): RedirectResponse
+    {
+        $[[ variable ]]->update($request->validated());
+
+        return to_route('[[ tabla ]].index')->with('ok', 'Cambios guardados correctamente.');
+    }
+
+    public function destroy([[ clase ]] $[[ variable ]]): RedirectResponse
+    {
+        try {
+            $[[ variable ]]->delete();
+        } catch (QueryException $e) {
+            // SQLSTATE 23xxx: otra tabla todavía usa este registro.
+            throw_unless(str_starts_with((string) $e->getCode(), '23'), $e);
+
+            return back()->with('error', 'No se puede eliminar: hay otros registros que dependen de este.');
+        }
+
+        return to_route('[[ tabla ]].index')->with('ok', 'Registro eliminado.');
+    }
+
+    /** Listas para los desplegables del formulario. */
+    private function opciones(): array
+    {
+        return [
+            [[ opciones ]]
+        ];
+    }
+}

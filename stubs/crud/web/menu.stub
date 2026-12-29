@@ -1,0 +1,1 @@
+<li class="nav-item"><a class="nav-link {{ request()->routeIs('[[ tabla ]].*') ? 'active' : '' }}" href="{{ route('[[ tabla ]].index') }}">[[ plural ]]</a></li>

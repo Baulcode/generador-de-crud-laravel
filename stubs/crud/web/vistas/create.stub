@@ -1,0 +1,12 @@
+@extends('layouts.app')
+
+@section('title', 'Crear: [[ singular ]]')
+
+@section('content')
+<h1 class="h3 mb-3">Crear: [[ singular ]]</h1>
+
+<form method="POST" action="{{ route('[[ tabla ]].store') }}" class="card card-body shadow-sm border-0">
+    @csrf
+    @include('[[ tabla ]]._formulario')
+</form>
+@endsection

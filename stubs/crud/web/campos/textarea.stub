@@ -1,0 +1,5 @@
+<div class="col-12">
+    <label for="[[ columna ]]" class="form-label">[[ etiqueta ]]</label>
+    <textarea id="[[ columna ]]" name="[[ columna ]]" rows="4" class="form-control @error('[[ columna ]]') is-invalid @enderror"[[ atributos ]]>{{ old('[[ columna ]]', [[ valor ]]) }}</textarea>
+    @error('[[ columna ]]') <div class="invalid-feedback">{{ $message }}</div> @enderror
+</div>

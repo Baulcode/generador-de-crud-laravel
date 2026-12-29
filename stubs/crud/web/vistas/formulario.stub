@@ -1,0 +1,8 @@
+<div class="row g-3">
+    [[ controles ]]
+</div>
+
+<div class="d-flex gap-2 mt-4">
+    <button class="btn btn-primary">Guardar</button>
+    <a href="{{ route('[[ tabla ]].index') }}" class="btn btn-light">Cancelar</a>
+</div>

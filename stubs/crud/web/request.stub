@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Requests;
+
+[[ usos_request ]]
+
+class [[ clase ]]Request extends FormRequest
+{
+    /** Cambia esto por tu Policy cuando el CRUD tenga permisos. */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            [[ reglas ]]
+        ];
+    }
+
+    /** Nombres legibles para los mensajes de error. */
+    public function attributes(): array
+    {
+        return [
+            [[ etiquetas ]]
+        ];
+    }
+}

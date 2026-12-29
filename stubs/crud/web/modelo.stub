@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+[[ usos_modelo ]]
+
+class [[ clase ]] extends Model
+{
+    use HasFactory;
+
+    [[ constantes ]]
+    protected $table = '[[ tabla ]]';
+
+    protected $fillable = [
+        [[ rellenables ]]
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            [[ casts ]]
+        ];
+    }
+
+    /** Filtra el listado por los campos de texto. */
+    public function scopeBuscar(Builder $query, ?string $texto): void
+    {
+        $query->when($texto, fn (Builder $q) => $q->where(fn (Builder $q) => $q
+            [[ busqueda ]]
+        ));
+    }
+    [[ relaciones ]]
+}

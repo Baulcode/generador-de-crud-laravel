@@ -1,0 +1,2 @@
+Route::resource('[[ ruta ]]', App\Http\Controllers\[[ clase ]]Controller::class)
+    ->names('[[ tabla ]]')->parameters(['[[ ruta ]]' => '[[ variable ]]'])->except('show');

@@ -1,0 +1,5 @@
+<div class="col-md-6">
+    <label for="[[ columna ]]" class="form-label">[[ etiqueta ]]</label>
+    <input type="[[ tipo ]]" id="[[ columna ]]" name="[[ columna ]]" value="{{ old('[[ columna ]]', [[ valor ]]) }}" class="form-control @error('[[ columna ]]') is-invalid @enderror"[[ atributos ]]>
+    @error('[[ columna ]]') <div class="invalid-feedback">{{ $message }}</div> @enderror
+</div>
